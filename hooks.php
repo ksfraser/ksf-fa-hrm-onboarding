@@ -7,11 +7,13 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_Onboarding', 192 << 8);
+if (!defined('SS_ksf_FA_HRM')) {
+    define('SS_ksf_FA_HRM', 117 << 8);
+}
 if (!defined('SA_HRM_ONBOARDING_VIEW')) {
-    define('SA_HRM_ONBOARDING_VIEW', SS_ksf_FA_HRM_Onboarding | 1);
-    define('SA_HRM_ONBOARDING_MANAGE', SS_ksf_FA_HRM_Onboarding | 2);
-    define('SA_HRM_ONBOARDING_ADMIN', SS_ksf_FA_HRM_Onboarding | 3);
+    define('SA_HRM_ONBOARDING_VIEW', SS_ksf_FA_HRM | 15);
+    define('SA_HRM_ONBOARDING_MANAGE', SS_ksf_FA_HRM | 16);
+    define('SA_HRM_ONBOARDING_ADMIN', SS_ksf_FA_HRM | 17);
 }
 class hooks_ksf_FA_HRM_Onboarding extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'ONBOARDING_RESOLVE', 'ONBOARDING_FIELDS', 'ONBOARDING_LIST');
@@ -20,7 +22,7 @@ class hooks_ksf_FA_HRM_Onboarding extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_Onboarding] = _("Onboarding");
+        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
         $security_areas['SA_HRM_ONBOARDING_VIEW'] = array(SA_HRM_ONBOARDING_VIEW, _("View onboarding checklists"));
         $security_areas['SA_HRM_ONBOARDING_MANAGE'] = array(SA_HRM_ONBOARDING_MANAGE, _("Manage onboarding checklists"));
         $security_areas['SA_HRM_ONBOARDING_ADMIN'] = array(SA_HRM_ONBOARDING_ADMIN, _("Administer onboarding"));
@@ -39,7 +41,7 @@ class hooks_ksf_FA_HRM_Onboarding extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM_Onboarding' => SS_ksf_FA_HRM_Onboarding,
+            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
             'SA_HRM_ONBOARDING_VIEW' => SA_HRM_ONBOARDING_VIEW,
             'SA_HRM_ONBOARDING_MANAGE' => SA_HRM_ONBOARDING_MANAGE,
             'SA_HRM_ONBOARDING_ADMIN' => SA_HRM_ONBOARDING_ADMIN,
